@@ -131,6 +131,22 @@ export async function ensureSchema(): Promise<void> {
         CREATE INDEX IF NOT EXISTS idx_quiz_leads_email
         ON quiz_leads(email)
       `;
+
+      await sql`
+        CREATE TABLE IF NOT EXISTS download_leads (
+          id BIGSERIAL PRIMARY KEY,
+          first_name TEXT NOT NULL,
+          email TEXT NOT NULL,
+          resource_id TEXT NOT NULL,
+          language TEXT NOT NULL DEFAULT 'en',
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `;
+
+      await sql`
+        CREATE INDEX IF NOT EXISTS idx_download_leads_email
+        ON download_leads(email)
+      `;
     })();
   }
 
@@ -573,5 +589,18 @@ export async function insertQuizLead(input: {
       ${input.scores === undefined ? null : JSON.stringify(input.scores)},
       ${input.answers === undefined ? null : JSON.stringify(input.answers)}
     )
+  `;
+}
+
+/** Save a free-download signup (name, email, which resource) so Myra can follow up. */
+export async function insertDownloadLead(input: {
+  firstName: string;
+  email: string;
+  resourceId: string;
+  language: string;
+}): Promise<void> {
+  await sql`
+    INSERT INTO download_leads (first_name, email, resource_id, language)
+    VALUES (${input.firstName}, ${input.email.toLowerCase()}, ${input.resourceId}, ${input.language})
   `;
 }

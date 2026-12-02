@@ -204,6 +204,35 @@ export async function sendQuizLeadEmail(input: {
   });
 }
 
+export const FREE_DOWNLOAD_NAMES: Record<string, string> = {
+  "faith-reflection-journal": "5-Day Faith & Reflection Journal",
+  "life-balance-assessment": "Life Balance & Wellness Assessment",
+};
+
+export async function sendDownloadLeadEmail(input: {
+  firstName: string;
+  email: string;
+  resourceId: string;
+  language: string;
+}): Promise<void> {
+  await sendViaResend({
+    from: ENV.BILLING_FROM_EMAIL(),
+    to: ENV.CONTACT_RECIPIENT(),
+    replyTo: input.email,
+    subject: `New free download: ${input.firstName} — change180.org`,
+    text: [
+      "Someone downloaded a free resource on change180.org",
+      "",
+      `Name: ${input.firstName}`,
+      `Email: ${input.email}`,
+      `Language: ${input.language === "es" ? "Spanish" : "English"}`,
+      `Resource: ${FREE_DOWNLOAD_NAMES[input.resourceId] ?? input.resourceId}`,
+      "",
+      "Reply to this email to write to them directly.",
+    ].join("\n"),
+  });
+}
+
 export async function sendDownloadLinkEmail(input: {
   to: string;
   fileName: string;
