@@ -51,7 +51,7 @@ Content strategy and lead generation improvements.
 |---|------|--------|-------|
 | 3.1 | Establish consistent blog publishing schedule (2-4 posts/month) | ⬜ TODO | Ongoing, needs content creation |
 | 3.2 | Newsletter signup | ✅ DONE | Now uses EmailJS (`VITE_EMAILJS_NEWSLETTER_TEMPLATE_ID`), not Mailchimp *(updated Dec 2026)* |
-| 3.3 | Deploy downloadable lead magnets with email gate | ⬜ TODO | Free downloads on /resources are still open links. Paid downloads (Stripe) exist *(updated Dec 2026)* |
+| 3.3 | Deploy downloadable lead magnets with email gate | ✅ DONE | The Faith & Reflection Journal and the Life Balance Assessment ask for a name and email once (saved in `download_leads` and emailed to Myra). The packages flyer stays open for sharing. Paid downloads go through Stripe *(updated Dec 2026)* |
 | 3.4 | Increase EN/ES toggle visibility | ✅ DONE | Globe icon, pill button, glow-pulse animation |
 | 3.5 | Add pricing info to coaching packages | ✅ DONE | Real prices shown ($75–$900) *(updated Dec 2026)* |
 | 3.6 | Blog and Resources pages | ✅ DONE | Both exist with content |
@@ -94,14 +94,13 @@ Long-term engagement, analytics, and multimedia.
 |-------|--------|------|-----------|
 | **Phase 1** - Critical Fixes | ✅ COMPLETE | 10/10 | 0 |
 | **Phase 2** - SEO & Accessibility | 🟡 | 7/8 | 1 (review schema) |
-| **Phase 3** - Content & Conversion | 🟡 | 5/7 | 2 (blog schedule, lead magnets) |
+| **Phase 3** - Content & Conversion | 🟡 | 6/7 | 1 (blog schedule) |
 | **Phase 4** - Growth & Engagement | 🟡 | 3/7 | 4 |
 | **Additional Work** | ✅ COMPLETE | 6/6 | 0 |
-| **Total** | | **31 of 38** (~82%) | **7 remaining** |
+| **Total** | | **32 of 38** (~84%) | **6 remaining** |
 
 ### Next Code Tasks Ready to Implement
 
-- **3.3**: Email gate on free downloads (EmailJS or a small `api/` endpoint)
 
 ### Remaining Items That Need Content/External Tools
 

@@ -6,6 +6,7 @@ import Layout from "@/components/Layout";
 import BookingCTA from "@/components/BookingCTA";
 import { useStaticPageMeta } from "@/hooks/use-page-meta";
 import { trackEvent } from "@/lib/analytics";
+import DownloadGateDialog, { hasUnlockedDownloads } from "@/components/DownloadGateDialog";
 
 interface Resource {
   id: string;
@@ -17,6 +18,8 @@ interface Resource {
   downloadUrl: string;
   downloadUrlEs?: string;
   previewImage?: string;
+  /** Ask for name + email before the download (lead magnet). */
+  gated?: boolean;
 }
 
 const resources: Resource[] = [
@@ -30,6 +33,7 @@ const resources: Resource[] = [
       "Un diario guiado para ayudarte a pausar, reflexionar y conectar con tu fe. Incluye indicaciones para gratitud, autorreflexión y establecimiento de metas intencionales.",
     type: "worksheet",
     downloadUrl: "/downloads/5-day-faith-reflection-journal.html",
+    gated: true,
   },
   {
     id: "life-balance-assessment",
@@ -41,6 +45,7 @@ const resources: Resource[] = [
       "Una autoevaluación de 5-7 minutos para descubrir qué áreas de tu vida están prosperando y cuáles necesitan atención. Cubre bienestar emocional, fe, relaciones, propósito, autocuidado y confianza.",
     type: "worksheet",
     downloadUrl: "/downloads/life-balance-wellness-assessment.html",
+    gated: true,
   },
   {
     id: "coaching-packages-flyer",
@@ -131,6 +136,11 @@ const Resources = () => {
   const { language } = useLanguage();
   useStaticPageMeta("resources");
   const [loadingFileId, setLoadingFileId] = useState<string | null>(null);
+  const [unlocked, setUnlocked] = useState(hasUnlockedDownloads);
+  const [gateResource, setGateResource] = useState<Resource | null>(null);
+
+  const urlFor = (resource: Resource) =>
+    language === "es" && resource.downloadUrlEs ? resource.downloadUrlEs : resource.downloadUrl;
 
   const content = {
     en: {
@@ -243,29 +253,55 @@ const Resources = () => {
                       : resource.description}
                   </p>
 
-                  {/* Download Button */}
-                  <a
-                    href={language === "es" && resource.downloadUrlEs ? resource.downloadUrlEs : resource.downloadUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() =>
-                      trackEvent("resource_download", {
-                        resource_id: resource.id,
-                        resource_type: resource.type,
-                        language,
-                      })
-                    }
-                    className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-6 py-3 font-medium text-sm transition-colors"
-                  >
-                    <Download className="w-4 h-4" />
-                    {t.downloadButton}
-                  </a>
+                  {/* Download Button: gated resources ask for an email first (once). */}
+                  {resource.gated && !unlocked ? (
+                    <button
+                      type="button"
+                      onClick={() => setGateResource(resource)}
+                      className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-6 py-3 font-medium text-sm transition-colors"
+                    >
+                      <Download className="w-4 h-4" />
+                      {t.downloadButton}
+                    </button>
+                  ) : (
+                    <a
+                      href={urlFor(resource)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent("resource_download", {
+                          resource_id: resource.id,
+                          resource_type: resource.type,
+                          language,
+                        })
+                      }
+                      className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-6 py-3 font-medium text-sm transition-colors"
+                    >
+                      <Download className="w-4 h-4" />
+                      {t.downloadButton}
+                    </a>
+                  )}
                 </div>
               );
             })}
           </div>
         </div>
       </section>
+
+      <DownloadGateDialog
+        resource={
+          gateResource
+            ? {
+                id: gateResource.id,
+                title: language === "es" ? gateResource.titleEs : gateResource.title,
+                type: gateResource.type,
+                url: urlFor(gateResource),
+              }
+            : null
+        }
+        onClose={() => setGateResource(null)}
+        onUnlocked={() => setUnlocked(true)}
+      />
 
       {/* Premium (Paid) Downloads */}
       <section className="py-12 px-4 sm:px-6">

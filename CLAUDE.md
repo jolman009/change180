@@ -63,6 +63,7 @@ Vercel serverless functions for forms and Stripe billing:
 - `api/contact.ts` — Contact form → emails Myra (Resend)
 - `api/newsletter.ts` — Newsletter signup → emails Myra (Resend)
 - `api/quiz-lead.ts` — Quiz email step → saves to `quiz_leads` table and emails Myra; succeeds if either works
+- `api/download-lead.ts` — Email gate on free downloads (`DownloadGateDialog`) → saves to `download_leads` and emails Myra, same rule
 
 - `api/webhooks/calendly.ts` — Calendly webhook → creates Stripe checkout
 - `api/webhooks/stripe.ts` — Stripe webhook → updates DB, sends receipt emails
