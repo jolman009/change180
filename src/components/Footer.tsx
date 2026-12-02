@@ -1,9 +1,11 @@
 import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useMotionPreference } from "@/contexts/MotionContext";
 
 const Footer = () => {
   const { t } = useLanguage();
+  const { reduceMotion, setReduceMotion } = useMotionPreference();
   const currentYear = new Date().getFullYear();
 
   const navLinks = [
@@ -98,6 +100,28 @@ const Footer = () => {
             <p className="text-background/50 text-sm">
               © {currentYear} <span className="font-semibold">Change<span className="text-primary">180</span></span>. {t("footer.copyright")}
             </p>
+
+            <button
+              type="button"
+              role="switch"
+              aria-checked={reduceMotion}
+              onClick={() => setReduceMotion(!reduceMotion)}
+              className="flex items-center gap-2 text-background/70 text-sm hover:text-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-foreground rounded-full px-1"
+            >
+              <span
+                aria-hidden="true"
+                className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
+                  reduceMotion ? "bg-primary" : "bg-background/25"
+                }`}
+              >
+                <span
+                  className={`inline-block h-4 w-4 rounded-full bg-background shadow transition-transform ${
+                    reduceMotion ? "translate-x-[18px]" : "translate-x-0.5"
+                  }`}
+                />
+              </span>
+              {t("footer.reduceMotion")}
+            </button>
 
             <p className="text-background/50 text-xs flex items-center gap-1">
               {t("footer.madeWith")} <Heart size={12} className="text-primary" fill="currentColor" /> {t("footer.forTransformation")}

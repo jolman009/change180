@@ -190,3 +190,19 @@
     letter-spacing: 0.18em;
   }
 }
+
+/* Reduced motion: the `reduce-motion` class is set on <html> by MotionProvider
+   (src/contexts/MotionContext.tsx) from the visitor's OS setting or the footer
+   toggle. Animations jump straight to their end state instead of playing, so
+   nothing that fades in is left invisible. */
+html.reduce-motion,
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0ms !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}

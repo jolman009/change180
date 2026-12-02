@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { toast } from "sonner";
+import { trackEvent } from "@/lib/analytics";
 
 const Newsletter = () => {
   const { t } = useLanguage();
@@ -34,6 +35,8 @@ const Newsletter = () => {
       }
 
       setIsSubscribed(true);
+      trackEvent("sign_up", { method: "newsletter" });
+      trackEvent("generate_lead", { lead_source: "newsletter" });
       toast.success(t("newsletter.success"));
       setEmail("");
     } catch (error) {

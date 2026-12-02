@@ -26,7 +26,7 @@ Quick wins that fix broken functionality and core SEO issues.
 
 ---
 
-## Phase 2: SEO & Accessibility (Week 2-4) — 6 of 8 DONE
+## Phase 2: SEO & Accessibility (Week 2-4) — 7 of 8 DONE
 
 Structural improvements for search visibility and inclusivity.
 
@@ -39,7 +39,7 @@ Structural improvements for search visibility and inclusivity.
 | 2.5 | Add `AggregateRating` / `Review` schema for testimonials | ⬜ TODO | Needs real reviews with structured data |
 | 2.6 | Create dedicated pages | ✅ DONE | About, Services, Packages, Testimonials, FAQ, Contact, Blog, Resources, Quiz all have their own routes *(updated Dec 2026)* |
 | 2.7 | Navigation with proper routing | ✅ DONE | Section scrolling + page routes |
-| 2.8 | Implement prefers-reduced-motion | ⬜ TODO | The only rule found was leftover Vite starter CSS in `src/App.css`; ~37 components animate and ignore the setting. Needs a site-wide fix plus an optional on-page toggle *(updated Dec 2026)* |
+| 2.8 | Implement prefers-reduced-motion | ✅ DONE | `MotionProvider` follows the OS setting; footer "Reduce motion" switch overrides it (saved). Stops CSS + framer-motion animations, skips the homepage intro video *(updated Dec 2026)* |
 
 ---
 
@@ -59,16 +59,16 @@ Content strategy and lead generation improvements.
 
 ---
 
-## Phase 4: Growth & Engagement (Week 8-16) — 2 of 7 DONE
+## Phase 4: Growth & Engagement (Week 8-16) — 3 of 7 DONE
 
 Long-term engagement, analytics, and multimedia.
 
 | # | Task | Status | Notes |
 |---|------|--------|-------|
-| 4.1 | Build email drip sequences for quiz completions and resource downloads | ⬜ TODO | Needs Mailchimp automation setup |
+| 4.1 | Build email drip sequences for quiz completions and resource downloads | ⬜ TODO | Needs an email marketing tool. Quiz names, emails and recommendations are now saved in the `quiz_leads` table and emailed to Myra, so a drip can start from there *(updated Dec 2026)* |
 | 4.2 | Collect and add more client testimonials (with permission) | ⬜ TODO | Ongoing, needs client content |
 | 4.3 | Produce professional video content (intro/success stories) | ⬜ TODO | Needs video production |
-| 4.4 | Set up GA4 custom events and conversion tracking | ⬜ TODO | `trackEvent` exists; only booking clicks and billing-portal requests are tracked. Still missing: quiz completions, downloads, newsletter, contact form *(updated Dec 2026)* |
+| 4.4 | Set up GA4 custom events and conversion tracking | ✅ DONE | Events: quiz_start, quiz_complete, generate_lead (quiz / contact / newsletter), sign_up, resource_download, begin_checkout, booking_cta_clicked. List in `src/lib/analytics.ts`. Still to do in GA4 itself: mark generate_lead, sign_up, begin_checkout as key events *(updated Dec 2026)* |
 | 4.5 | Implement A/B testing on CTAs and hero section | ⬜ TODO | Needs analytics baseline first |
 | 4.6 | Consider separate Services and Testimonials pages for deeper SEO | ✅ DONE | See 2.6 *(updated Dec 2026)* |
 | 4.7 | Redesign logo image to match brand guidelines | ✅ DONE | Violet brand system and new logo in `public/images/` (see `docs/brand/`) *(updated Dec 2026)* |
@@ -93,16 +93,14 @@ Long-term engagement, analytics, and multimedia.
 | Phase | Status | Done | Remaining |
 |-------|--------|------|-----------|
 | **Phase 1** - Critical Fixes | ✅ COMPLETE | 10/10 | 0 |
-| **Phase 2** - SEO & Accessibility | 🟡 | 6/8 | 2 (review schema, reduced motion) |
+| **Phase 2** - SEO & Accessibility | 🟡 | 7/8 | 1 (review schema) |
 | **Phase 3** - Content & Conversion | 🟡 | 5/7 | 2 (blog schedule, lead magnets) |
-| **Phase 4** - Growth & Engagement | 🟡 | 2/7 | 5 |
+| **Phase 4** - Growth & Engagement | 🟡 | 3/7 | 4 |
 | **Additional Work** | ✅ COMPLETE | 6/6 | 0 |
-| **Total** | | **29 of 38** (~76%) | **9 remaining** |
+| **Total** | | **31 of 38** (~82%) | **7 remaining** |
 
 ### Next Code Tasks Ready to Implement
 
-- **2.8**: Site-wide reduced-motion support (respect the OS setting, plus an optional toggle)
-- **4.4**: GA4 custom events — quiz completions, resource downloads, newsletter and contact signups
 - **3.3**: Email gate on free downloads (EmailJS or a small `api/` endpoint)
 
 ### Remaining Items That Need Content/External Tools
@@ -112,4 +110,4 @@ Long-term engagement, analytics, and multimedia.
 - **4.1**: Email drip sequences (needs an email marketing tool)
 - **4.2**: More testimonials (needs client content)
 - **4.3**: Video content (needs production)
-- **4.5**: A/B testing (needs analytics baseline from 4.4)
+- **4.5**: A/B testing (needs a few weeks of data from 4.4)

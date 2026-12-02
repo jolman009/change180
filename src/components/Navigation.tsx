@@ -4,11 +4,13 @@ import { Menu, X, Globe } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Logo from "./Logo";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useMotionPreference } from "@/contexts/MotionContext";
 import BookingCTA from "./BookingCTA";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
+  const { reduceMotion } = useMotionPreference();
 
   const navLinks = [
     { to: "/about", label: t("nav.about") },
@@ -34,7 +36,7 @@ const Navigation = () => {
             onClick={(e) => {
               e.preventDefault();
               if (location.pathname === "/") {
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
               } else {
                 navigate("/");
               }

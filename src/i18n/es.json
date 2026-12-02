@@ -324,6 +324,7 @@
       "workshops": "Talleres"
     },
     "copyright": "Todos los derechos reservados.",
+    "reduceMotion": "Reducir animaciones",
     "madeWith": "Hecho con",
     "forTransformation": "para la transformación",
     "disclaimer": "<brand>Change180</brand> proporciona servicios de coaching, educación y consultoría. El coaching no es terapia y no reemplaza el tratamiento de salud mental. No se proporcionan diagnósticos ni servicios clínicos a través del coaching."
@@ -421,6 +422,7 @@
       "email": "Correo Electrónico",
       "emailPlaceholder": "tu@correo.com",
       "submitButton": "Ver Mis Resultados",
+      "submitError": "Algo salió mal al enviar tus datos. Por favor, inténtalo de nuevo.",
       "submitting": "Procesando...",
       "privacy": "Respetamos tu privacidad y nunca te enviaremos spam.",
       "validation": {

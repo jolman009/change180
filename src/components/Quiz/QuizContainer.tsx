@@ -8,6 +8,7 @@ import QuizQuestion from './QuizQuestion';
 import QuizProgress from './QuizProgress';
 import QuizEmailCapture from './QuizEmailCapture';
 import QuizResults from './QuizResults';
+import { trackEvent } from "@/lib/analytics";
 
 interface QuizContainerProps {
   onComplete?: (userData: QuizUserData) => void;
@@ -26,10 +27,11 @@ const QuizContainer = ({ onComplete, isModal = false, onClose }: QuizContainerPr
 
   // Handle starting the quiz
   const handleStart = useCallback(() => {
+    trackEvent('quiz_start', { language });
     setStep('questions');
     setCurrentQuestionIndex(0);
     setAnswers([]);
-  }, []);
+  }, [language]);
 
   // Handle answer selection
   const handleAnswer = useCallback((optionId: string) => {
@@ -60,9 +62,13 @@ const QuizContainer = ({ onComplete, isModal = false, onClose }: QuizContainerPr
       // Calculate results before email capture
       const quizResult = generateQuizResult(answers);
       setResult(quizResult);
+      trackEvent('quiz_complete', {
+        recommended_package: quizResult.primaryRecommendation.packageId,
+        language,
+      });
       setStep('email');
     }
-  }, [currentQuestionIndex, answers]);
+  }, [currentQuestionIndex, answers, language]);
 
   // Navigate to previous question
   const handleBack = useCallback(() => {
@@ -75,23 +81,45 @@ const QuizContainer = ({ onComplete, isModal = false, onClose }: QuizContainerPr
 
   // Handle email form submission
   const handleEmailSubmit = useCallback(
-    (email: string, firstName: string) => {
+    async (email: string, firstName: string) => {
+      if (!result) return;
+
+      // Save the lead (database + email to Myra). Throws on failure so the
+      // form can show an error and let the visitor try again.
+      const response = await fetch('/api/quiz-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName,
+          email,
+          language,
+          primaryPackage: result.primaryRecommendation.packageId,
+          secondaryPackage: result.secondaryRecommendation?.packageId,
+          scores: result.scores,
+          answers,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error(`Quiz lead request failed: ${response.status}`);
+      }
+
       setUserData({ email, firstName });
-      
-      // Create complete user data
+      trackEvent('generate_lead', {
+        lead_source: 'quiz',
+        recommended_package: result.primaryRecommendation.packageId,
+        language,
+      });
+
       const completeUserData: QuizUserData = {
         email,
         firstName,
         answers,
-        result: result!,
+        result,
         completedAt: new Date().toISOString(),
         language,
       };
-      
-      // Call onComplete callback if provided
       onComplete?.(completeUserData);
-      
-      // Move to results
+
       setStep('results');
     },
     [answers, result, language, onComplete]

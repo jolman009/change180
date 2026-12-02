@@ -79,5 +79,5 @@ Blob store at that pathname, and add a card to `paidResources` in `src/pages/Res
 
 ## Deferred / optional
 - Refund auto-revoke (`charge.refunded` webhook branch).
-- Unit tests for the webhook `file_id` branch + token checks (mirror `api/test/stripe-webhook.test.ts`).
+- Unit tests for the webhook `file_id` branch + token checks (mirror `api/_test/stripe-webhook.test.ts`).
 - Analytics event on download-purchase completion.
