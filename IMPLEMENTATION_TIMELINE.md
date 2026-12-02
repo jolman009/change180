@@ -26,7 +26,7 @@ Quick wins that fix broken functionality and core SEO issues.
 
 ---
 
-## Phase 2: SEO & Accessibility (Week 2-4) — 6 of 8 DONE
+## Phase 2: SEO & Accessibility (Week 2-4) — 7 of 8 DONE
 
 Structural improvements for search visibility and inclusivity.
 
@@ -39,7 +39,7 @@ Structural improvements for search visibility and inclusivity.
 | 2.5 | Add `AggregateRating` / `Review` schema for testimonials | ⬜ TODO | Needs real reviews with structured data |
 | 2.6 | Create dedicated pages | ✅ DONE | About, Services, Packages, Testimonials, FAQ, Contact, Blog, Resources, Quiz all have their own routes *(updated Dec 2026)* |
 | 2.7 | Navigation with proper routing | ✅ DONE | Section scrolling + page routes |
-| 2.8 | Implement prefers-reduced-motion | ⬜ TODO | The only rule found was leftover Vite starter CSS in `src/App.css`; ~37 components animate and ignore the setting. Needs a site-wide fix plus an optional on-page toggle *(updated Dec 2026)* |
+| 2.8 | Implement prefers-reduced-motion | ✅ DONE | `MotionProvider` follows the OS setting; footer "Reduce motion" switch overrides it (saved). Stops CSS + framer-motion animations, skips the homepage intro video *(updated Dec 2026)* |
 
 ---
 
@@ -93,15 +93,14 @@ Long-term engagement, analytics, and multimedia.
 | Phase | Status | Done | Remaining |
 |-------|--------|------|-----------|
 | **Phase 1** - Critical Fixes | ✅ COMPLETE | 10/10 | 0 |
-| **Phase 2** - SEO & Accessibility | 🟡 | 6/8 | 2 (review schema, reduced motion) |
+| **Phase 2** - SEO & Accessibility | 🟡 | 7/8 | 1 (review schema) |
 | **Phase 3** - Content & Conversion | 🟡 | 5/7 | 2 (blog schedule, lead magnets) |
 | **Phase 4** - Growth & Engagement | 🟡 | 2/7 | 5 |
 | **Additional Work** | ✅ COMPLETE | 6/6 | 0 |
-| **Total** | | **29 of 38** (~76%) | **9 remaining** |
+| **Total** | | **30 of 38** (~79%) | **8 remaining** |
 
 ### Next Code Tasks Ready to Implement
 
-- **2.8**: Site-wide reduced-motion support (respect the OS setting, plus an optional toggle)
 - **4.4**: GA4 custom events — quiz completions, resource downloads, newsletter and contact signups
 - **3.3**: Email gate on free downloads (EmailJS or a small `api/` endpoint)
 

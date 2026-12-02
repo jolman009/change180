@@ -7,23 +7,37 @@ import Newsletter from "@/components/Newsletter";
 import Footer from "@/components/Footer";
 import IntroVideo from "@/components/IntroVideo";
 import { useStaticPageMeta } from "@/hooks/use-page-meta";
+import { useMotionPreference } from "@/contexts/MotionContext";
 
 const Index = () => {
   useStaticPageMeta("home");
-  const [showIntro, setShowIntro] = useState(true);
-  const [contentVisible, setContentVisible] = useState(false);
+  const { reduceMotion } = useMotionPreference();
 
-  // Check if user has seen the intro in this session
+  // Skip the intro animation if it was already seen this session, or if the
+  // visitor asked for reduced motion.
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return !sessionStorage.getItem("hasSeenIntro") && !reduceMotion;
+    } catch {
+      return !reduceMotion;
+    }
+  });
+  const [contentVisible, setContentVisible] = useState(!showIntro);
+
+  // If reduced motion is switched on while the intro is playing, end it.
   useEffect(() => {
-    const hasSeenIntro = sessionStorage.getItem("hasSeenIntro");
-    if (hasSeenIntro) {
+    if (reduceMotion && showIntro) {
       setShowIntro(false);
       setContentVisible(true);
     }
-  }, []);
+  }, [reduceMotion, showIntro]);
 
   const handleIntroComplete = () => {
-    sessionStorage.setItem("hasSeenIntro", "true");
+    try {
+      sessionStorage.setItem("hasSeenIntro", "true");
+    } catch {
+      // storage blocked: the intro may replay next visit, which is fine
+    }
     setShowIntro(false);
     setContentVisible(true);
   };
