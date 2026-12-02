@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/constants";
 import BillingPortalAccess from "./BillingPortalAccess";
+import { trackEvent } from "@/lib/analytics";
 
 const Contact = () => {
   const { t, tArray } = useLanguage();
@@ -42,6 +43,7 @@ const Contact = () => {
         throw new Error(`Contact request failed: ${response.status}`);
       }
 
+      trackEvent("generate_lead", { lead_source: "contact_form" });
       toast.success(t("contact.toast.success"));
       setFormData({ name: "", email: "", phone: "", message: "" });
     } catch (error) {

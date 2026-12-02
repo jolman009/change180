@@ -5,6 +5,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import Layout from "@/components/Layout";
 import BookingCTA from "@/components/BookingCTA";
 import { useStaticPageMeta } from "@/hooks/use-page-meta";
+import { trackEvent } from "@/lib/analytics";
 
 interface Resource {
   id: string;
@@ -174,6 +175,7 @@ const Resources = () => {
 
   const handleBuy = async (fileId: string) => {
     setLoadingFileId(fileId);
+    trackEvent("begin_checkout", { item_id: fileId, language });
     try {
       const res = await fetch("/api/checkout/create-download", {
         method: "POST",
@@ -246,6 +248,13 @@ const Resources = () => {
                     href={language === "es" && resource.downloadUrlEs ? resource.downloadUrlEs : resource.downloadUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("resource_download", {
+                        resource_id: resource.id,
+                        resource_type: resource.type,
+                        language,
+                      })
+                    }
                     className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-6 py-3 font-medium text-sm transition-colors"
                   >
                     <Download className="w-4 h-4" />

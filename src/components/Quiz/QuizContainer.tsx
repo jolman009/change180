@@ -8,6 +8,7 @@ import QuizQuestion from './QuizQuestion';
 import QuizProgress from './QuizProgress';
 import QuizEmailCapture from './QuizEmailCapture';
 import QuizResults from './QuizResults';
+import { trackEvent } from "@/lib/analytics";
 
 interface QuizContainerProps {
   onComplete?: (userData: QuizUserData) => void;
@@ -26,10 +27,11 @@ const QuizContainer = ({ onComplete, isModal = false, onClose }: QuizContainerPr
 
   // Handle starting the quiz
   const handleStart = useCallback(() => {
+    trackEvent('quiz_start', { language });
     setStep('questions');
     setCurrentQuestionIndex(0);
     setAnswers([]);
-  }, []);
+  }, [language]);
 
   // Handle answer selection
   const handleAnswer = useCallback((optionId: string) => {
@@ -60,9 +62,13 @@ const QuizContainer = ({ onComplete, isModal = false, onClose }: QuizContainerPr
       // Calculate results before email capture
       const quizResult = generateQuizResult(answers);
       setResult(quizResult);
+      trackEvent('quiz_complete', {
+        recommended_package: quizResult.primaryRecommendation.packageId,
+        language,
+      });
       setStep('email');
     }
-  }, [currentQuestionIndex, answers]);
+  }, [currentQuestionIndex, answers, language]);
 
   // Navigate to previous question
   const handleBack = useCallback(() => {
@@ -77,6 +83,11 @@ const QuizContainer = ({ onComplete, isModal = false, onClose }: QuizContainerPr
   const handleEmailSubmit = useCallback(
     (email: string, firstName: string) => {
       setUserData({ email, firstName });
+      trackEvent('generate_lead', {
+        lead_source: 'quiz',
+        recommended_package: result?.primaryRecommendation.packageId,
+        language,
+      });
       
       // Create complete user data
       const completeUserData: QuizUserData = {

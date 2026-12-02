@@ -59,7 +59,7 @@ Content strategy and lead generation improvements.
 
 ---
 
-## Phase 4: Growth & Engagement (Week 8-16) — 2 of 7 DONE
+## Phase 4: Growth & Engagement (Week 8-16) — 3 of 7 DONE
 
 Long-term engagement, analytics, and multimedia.
 
@@ -68,7 +68,7 @@ Long-term engagement, analytics, and multimedia.
 | 4.1 | Build email drip sequences for quiz completions and resource downloads | ⬜ TODO | Needs Mailchimp automation setup |
 | 4.2 | Collect and add more client testimonials (with permission) | ⬜ TODO | Ongoing, needs client content |
 | 4.3 | Produce professional video content (intro/success stories) | ⬜ TODO | Needs video production |
-| 4.4 | Set up GA4 custom events and conversion tracking | ⬜ TODO | `trackEvent` exists; only booking clicks and billing-portal requests are tracked. Still missing: quiz completions, downloads, newsletter, contact form *(updated Dec 2026)* |
+| 4.4 | Set up GA4 custom events and conversion tracking | ✅ DONE | Events: quiz_start, quiz_complete, generate_lead (quiz / contact / newsletter), sign_up, resource_download, begin_checkout, booking_cta_clicked. List in `src/lib/analytics.ts`. Still to do in GA4 itself: mark generate_lead, sign_up, begin_checkout as key events *(updated Dec 2026)* |
 | 4.5 | Implement A/B testing on CTAs and hero section | ⬜ TODO | Needs analytics baseline first |
 | 4.6 | Consider separate Services and Testimonials pages for deeper SEO | ✅ DONE | See 2.6 *(updated Dec 2026)* |
 | 4.7 | Redesign logo image to match brand guidelines | ✅ DONE | Violet brand system and new logo in `public/images/` (see `docs/brand/`) *(updated Dec 2026)* |
@@ -95,13 +95,12 @@ Long-term engagement, analytics, and multimedia.
 | **Phase 1** - Critical Fixes | ✅ COMPLETE | 10/10 | 0 |
 | **Phase 2** - SEO & Accessibility | 🟡 | 7/8 | 1 (review schema) |
 | **Phase 3** - Content & Conversion | 🟡 | 5/7 | 2 (blog schedule, lead magnets) |
-| **Phase 4** - Growth & Engagement | 🟡 | 2/7 | 5 |
+| **Phase 4** - Growth & Engagement | 🟡 | 3/7 | 4 |
 | **Additional Work** | ✅ COMPLETE | 6/6 | 0 |
-| **Total** | | **30 of 38** (~79%) | **8 remaining** |
+| **Total** | | **31 of 38** (~82%) | **7 remaining** |
 
 ### Next Code Tasks Ready to Implement
 
-- **4.4**: GA4 custom events — quiz completions, resource downloads, newsletter and contact signups
 - **3.3**: Email gate on free downloads (EmailJS or a small `api/` endpoint)
 
 ### Remaining Items That Need Content/External Tools
@@ -111,4 +110,4 @@ Long-term engagement, analytics, and multimedia.
 - **4.1**: Email drip sequences (needs an email marketing tool)
 - **4.2**: More testimonials (needs client content)
 - **4.3**: Video content (needs production)
-- **4.5**: A/B testing (needs analytics baseline from 4.4)
+- **4.5**: A/B testing (needs a few weeks of data from 4.4)
