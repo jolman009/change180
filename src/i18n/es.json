@@ -422,6 +422,7 @@
       "email": "Correo Electrónico",
       "emailPlaceholder": "tu@correo.com",
       "submitButton": "Ver Mis Resultados",
+      "submitError": "Algo salió mal al enviar tus datos. Por favor, inténtalo de nuevo.",
       "submitting": "Procesando...",
       "privacy": "Respetamos tu privacidad y nunca te enviaremos spam.",
       "validation": {

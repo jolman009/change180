@@ -65,7 +65,7 @@ Long-term engagement, analytics, and multimedia.
 
 | # | Task | Status | Notes |
 |---|------|--------|-------|
-| 4.1 | Build email drip sequences for quiz completions and resource downloads | ⬜ TODO | Needs Mailchimp automation setup |
+| 4.1 | Build email drip sequences for quiz completions and resource downloads | ⬜ TODO | Needs an email marketing tool. Quiz names, emails and recommendations are now saved in the `quiz_leads` table and emailed to Myra, so a drip can start from there *(updated Dec 2026)* |
 | 4.2 | Collect and add more client testimonials (with permission) | ⬜ TODO | Ongoing, needs client content |
 | 4.3 | Produce professional video content (intro/success stories) | ⬜ TODO | Needs video production |
 | 4.4 | Set up GA4 custom events and conversion tracking | ✅ DONE | Events: quiz_start, quiz_complete, generate_lead (quiz / contact / newsletter), sign_up, resource_download, begin_checkout, booking_cta_clicked. List in `src/lib/analytics.ts`. Still to do in GA4 itself: mark generate_lead, sign_up, begin_checkout as key events *(updated Dec 2026)* |

@@ -112,6 +112,25 @@ export async function ensureSchema(): Promise<void> {
         CREATE INDEX IF NOT EXISTS idx_paid_downloads_token
         ON paid_downloads(download_token)
       `;
+
+      await sql`
+        CREATE TABLE IF NOT EXISTS quiz_leads (
+          id BIGSERIAL PRIMARY KEY,
+          first_name TEXT NOT NULL,
+          email TEXT NOT NULL,
+          language TEXT NOT NULL DEFAULT 'en',
+          primary_package TEXT NOT NULL,
+          secondary_package TEXT,
+          scores JSONB,
+          answers JSONB,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `;
+
+      await sql`
+        CREATE INDEX IF NOT EXISTS idx_quiz_leads_email
+        ON quiz_leads(email)
+      `;
     })();
   }
 
@@ -528,5 +547,31 @@ export async function incrementDownloadCount(id: number): Promise<void> {
     UPDATE paid_downloads
     SET download_count = download_count + 1
     WHERE id = ${id}
+  `;
+}
+
+/** Save one finished quiz (name, email and recommendation) so Myra can follow up. */
+export async function insertQuizLead(input: {
+  firstName: string;
+  email: string;
+  language: string;
+  primaryPackage: string;
+  secondaryPackage?: string | null;
+  scores?: unknown;
+  answers?: unknown;
+}): Promise<void> {
+  await sql`
+    INSERT INTO quiz_leads (
+      first_name, email, language, primary_package, secondary_package, scores, answers
+    )
+    VALUES (
+      ${input.firstName},
+      ${input.email.toLowerCase()},
+      ${input.language},
+      ${input.primaryPackage},
+      ${input.secondaryPackage ?? null},
+      ${input.scores === undefined ? null : JSON.stringify(input.scores)},
+      ${input.answers === undefined ? null : JSON.stringify(input.answers)}
+    )
   `;
 }

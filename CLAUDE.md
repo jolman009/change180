@@ -58,7 +58,11 @@ Custom i18n via `LanguageContext`. No third-party i18n library.
 
 ### Serverless API (`api/`)
 
-Vercel serverless functions for Stripe billing integration:
+Vercel serverless functions for forms and Stripe billing:
+
+- `api/contact.ts` — Contact form → emails Myra (Resend)
+- `api/newsletter.ts` — Newsletter signup → emails Myra (Resend)
+- `api/quiz-lead.ts` — Quiz email step → saves to `quiz_leads` table and emails Myra; succeeds if either works
 
 - `api/webhooks/calendly.ts` — Calendly webhook → creates Stripe checkout
 - `api/webhooks/stripe.ts` — Stripe webhook → updates DB, sends receipt emails
@@ -83,15 +87,14 @@ Change180 violet brand system (hex source of truth in `docs/brand/`; consumed as
 ### External Services
 
 - **Booking**: react-calendly (popup modal)
-- **Contact form**: EmailJS (`@emailjs/browser`)
-- **Newsletter**: EmailJS (separate template, `VITE_EMAILJS_NEWSLETTER_TEMPLATE_ID`)
+- **Contact form, newsletter, quiz leads**: `api/` routes, emailed to `CONTACT_RECIPIENT` via Resend
 - **Analytics**: GA4 (`G-7FZ4YD0V4Q`)
 - **Payments**: Stripe (server-side via `api/`)
 - **Email**: Resend (billing receipts, server-side)
 
 ### Environment Variables
 
-Client-side (prefixed `VITE_`): EmailJS service/template/public key.
+Client-side (prefixed `VITE_`): none required for forms (they post to `api/`).
 Server-side: Stripe, Calendly, Resend, Postgres. See `.env.example` for full list.
 
 ## Domain

@@ -167,6 +167,43 @@ export async function sendNewsletterSignupEmail(input: {
   });
 }
 
+const QUIZ_PACKAGE_NAMES: Record<string, string> = {
+  discovery: "Discovery Session",
+  clarity: "Clarity Package",
+  rooted: "Rooted & Renewed",
+  flourish: "Flourish Forward",
+  family: "Family & Parent Coaching",
+};
+
+export async function sendQuizLeadEmail(input: {
+  firstName: string;
+  email: string;
+  language: string;
+  primaryPackage: string;
+  secondaryPackage?: string | null;
+}): Promise<void> {
+  const name = (id: string) => QUIZ_PACKAGE_NAMES[id] ?? id;
+  await sendViaResend({
+    from: ENV.BILLING_FROM_EMAIL(),
+    to: ENV.CONTACT_RECIPIENT(),
+    replyTo: input.email,
+    subject: `New quiz lead: ${input.firstName} — change180.org`,
+    text: [
+      "Someone finished the coaching quiz on change180.org",
+      "",
+      `Name: ${input.firstName}`,
+      `Email: ${input.email}`,
+      `Language: ${input.language === "es" ? "Spanish" : "English"}`,
+      `Top recommendation: ${name(input.primaryPackage)}`,
+      input.secondaryPackage ? `Also suggested: ${name(input.secondaryPackage)}` : null,
+      "",
+      "Reply to this email to write to them directly.",
+    ]
+      .filter((line): line is string => line !== null)
+      .join("\n"),
+  });
+}
+
 export async function sendDownloadLinkEmail(input: {
   to: string;
   fileName: string;

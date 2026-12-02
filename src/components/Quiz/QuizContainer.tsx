@@ -81,28 +81,45 @@ const QuizContainer = ({ onComplete, isModal = false, onClose }: QuizContainerPr
 
   // Handle email form submission
   const handleEmailSubmit = useCallback(
-    (email: string, firstName: string) => {
+    async (email: string, firstName: string) => {
+      if (!result) return;
+
+      // Save the lead (database + email to Myra). Throws on failure so the
+      // form can show an error and let the visitor try again.
+      const response = await fetch('/api/quiz-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName,
+          email,
+          language,
+          primaryPackage: result.primaryRecommendation.packageId,
+          secondaryPackage: result.secondaryRecommendation?.packageId,
+          scores: result.scores,
+          answers,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error(`Quiz lead request failed: ${response.status}`);
+      }
+
       setUserData({ email, firstName });
       trackEvent('generate_lead', {
         lead_source: 'quiz',
-        recommended_package: result?.primaryRecommendation.packageId,
+        recommended_package: result.primaryRecommendation.packageId,
         language,
       });
-      
-      // Create complete user data
+
       const completeUserData: QuizUserData = {
         email,
         firstName,
         answers,
-        result: result!,
+        result,
         completedAt: new Date().toISOString(),
         language,
       };
-      
-      // Call onComplete callback if provided
       onComplete?.(completeUserData);
-      
-      // Move to results
+
       setStep('results');
     },
     [answers, result, language, onComplete]

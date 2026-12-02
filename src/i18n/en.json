@@ -422,6 +422,7 @@
       "email": "Email Address",
       "emailPlaceholder": "your@email.com",
       "submitButton": "See My Results",
+      "submitError": "Something went wrong sending your details. Please try again.",
       "submitting": "Processing...",
       "privacy": "We respect your privacy and will never spam you.",
       "validation": {

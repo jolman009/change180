@@ -6,7 +6,8 @@ import { Input } from '@/components/ui/input';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 interface QuizEmailCaptureProps {
-  onSubmit: (email: string, firstName: string) => void;
+  /** Resolves once the lead is saved; throws if it could not be sent. */
+  onSubmit: (email: string, firstName: string) => Promise<void>;
 }
 
 const QuizEmailCapture = ({ onSubmit }: QuizEmailCaptureProps) => {
@@ -16,6 +17,7 @@ const QuizEmailCapture = ({ onSubmit }: QuizEmailCaptureProps) => {
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<{ firstName?: string; email?: string }>({});
+  const [submitError, setSubmitError] = useState(false);
 
   const validateForm = (): boolean => {
     const newErrors: { firstName?: string; email?: string } = {};
@@ -40,12 +42,15 @@ const QuizEmailCapture = ({ onSubmit }: QuizEmailCaptureProps) => {
     if (!validateForm()) return;
     
     setIsSubmitting(true);
-    
-    // Simulate a brief delay for UX
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    
-    onSubmit(email.trim(), firstName.trim());
-    setIsSubmitting(false);
+    setSubmitError(false);
+
+    try {
+      await onSubmit(email.trim(), firstName.trim());
+    } catch (error) {
+      if (import.meta.env.DEV) console.error('Quiz lead error:', error);
+      setSubmitError(true);
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -179,6 +184,12 @@ const QuizEmailCapture = ({ onSubmit }: QuizEmailCaptureProps) => {
                 </>
               )}
             </Button>
+
+            {submitError && (
+              <p role="alert" className="text-red-500 text-sm text-center">
+                {t('quiz.email.submitError')}
+              </p>
+            )}
           </form>
 
           {/* Privacy Note */}
