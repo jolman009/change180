@@ -7,6 +7,7 @@ import { getPostBySlug, getAllPosts } from "@/lib/blog";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Layout from "@/components/Layout";
 import BookingCTA from "@/components/BookingCTA";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -15,6 +16,14 @@ const BlogPost = () => {
   const allPosts = getAllPosts();
 
   const isSpanish = language === "es";
+  usePageMeta({
+    title: post ? `${isSpanish ? post.titleEs : post.title} | Change180 Blog` : "Blog | Change180",
+    description: post ? (isSpanish ? post.excerptEs : post.excerpt) : "",
+    path: post ? `/blog/${post.slug}` : "/blog",
+    image: post?.image,
+    ogType: "article",
+  });
+
   if (!post) {
     return <Navigate to="/blog" replace />;
   }

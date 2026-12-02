@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Layout from "@/components/Layout";
 import BookingCTA from "@/components/BookingCTA";
+import { useStaticPageMeta } from "@/hooks/use-page-meta";
 
 interface Resource {
   id: string;
@@ -127,6 +128,7 @@ const typeLabels = {
 
 const Resources = () => {
   const { language } = useLanguage();
+  useStaticPageMeta("resources");
   const [loadingFileId, setLoadingFileId] = useState<string | null>(null);
 
   const content = {

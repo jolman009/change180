@@ -4,9 +4,11 @@ import { Clock, ArrowRight } from "lucide-react";
 import { getAllPosts } from "@/lib/blog";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Layout from "@/components/Layout";
+import { useStaticPageMeta } from "@/hooks/use-page-meta";
 
 const Blog = () => {
   const { language } = useLanguage();
+  useStaticPageMeta("blog");
   const posts = getAllPosts();
 
   const isSpanish = language === "es";

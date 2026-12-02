@@ -31,6 +31,11 @@ Single-page app with React Router. The homepage (`/`) renders all sections as a 
 - `/resources` — Downloadable resources
 - `/quiz` — Coaching quiz with recommendations
 
+### Per-page SEO
+
+- Each page calls `useStaticPageMeta("<key>")` (or `usePageMeta({...})` for blog posts) from `src/hooks/use-page-meta.ts` to set its title, description, canonical URL and share tags. Page text lives in `src/lib/seo.ts` (`PAGE_META`, EN + ES).
+- When adding a route, add it to `PAGE_META` too. `sitemap.xml` is generated at build time (plugin in `vite.config.ts`) from the non-`noindex` entries plus every blog post, so don't add a static `public/sitemap.xml`.
+
 ### Bilingual System (EN/ES)
 
 Custom i18n via `LanguageContext`. No third-party i18n library.

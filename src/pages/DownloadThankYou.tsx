@@ -2,9 +2,11 @@ import { CheckCircle2, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Layout from "@/components/Layout";
+import { useStaticPageMeta } from "@/hooks/use-page-meta";
 
 const DownloadThankYou = () => {
   const { language } = useLanguage();
+  useStaticPageMeta("downloadThankYou");
 
   const content = {
     en: {

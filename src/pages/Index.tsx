@@ -6,8 +6,10 @@ import QuizCTA from "@/components/QuizCTA";
 import Newsletter from "@/components/Newsletter";
 import Footer from "@/components/Footer";
 import IntroVideo from "@/components/IntroVideo";
+import { useStaticPageMeta } from "@/hooks/use-page-meta";
 
 const Index = () => {
+  useStaticPageMeta("home");
   const [showIntro, setShowIntro] = useState(true);
   const [contentVisible, setContentVisible] = useState(false);
 
