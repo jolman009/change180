@@ -36,12 +36,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     return;
   }
 
-  const lead = parsed.data;
+  // Listed field by field (not spread) so this compiles under Vercel's
+  // non-strict TypeScript, where zod marks every field optional.
+  const { firstName, email, language, primaryPackage, secondaryPackage, scores, answers } = parsed.data;
+  const lead = { firstName, email, language, primaryPackage, secondaryPackage: secondaryPackage ?? null };
 
   const [saved, emailed] = await Promise.allSettled([
     (async () => {
       await ensureSchema();
-      await insertQuizLead(lead);
+      await insertQuizLead({ ...lead, scores, answers });
     })(),
     sendQuizLeadEmail(lead),
   ]);
