@@ -71,6 +71,8 @@ Vercel serverless functions for forms and Stripe billing:
 
 Uses `@vercel/postgres` for persistence and Resend for transactional email.
 
+The Hobby plan allows at most 12 serverless functions per deployment, and every `.ts` file under `api/` counts unless its folder or name starts with `_`. That is why tests live in `api/_test/` and helpers in `api/_lib/`. Check the count before adding a new route.
+
 ### Design System
 
 Change180 violet brand system (hex source of truth in `docs/brand/`; consumed as HSL via shadcn tokens).
