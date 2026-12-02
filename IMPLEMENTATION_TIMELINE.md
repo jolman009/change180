@@ -2,6 +2,8 @@
 
 > Based on the Website Improvement Plan, cross-referenced with a full codebase audit.
 > Items already completed are marked with ✅. Remaining work is marked with ⬜.
+>
+> **Last re-checked against the code: 2 Dec 2026.** Rows corrected on that date are marked *(updated Dec 2026)*.
 
 ---
 
@@ -18,10 +20,13 @@ Quick wins that fix broken functionality and core SEO issues.
 | 1.5 | Compress images to WebP | ✅ DONE | Already using WebP |
 | 1.6 | Add alt text to all images | ✅ DONE | Localized EN/ES |
 | 1.7 | Optimize render-blocking scripts | ✅ DONE | Fonts async, scripts deferred |
+| 1.8 | Fix sitemap.xml (was one URL on change180.com) | ✅ DONE | Now generated at build time from `src/lib/seo.ts` + blog posts, on change180.org *(updated Dec 2026)* |
+| 1.9 | Per-page title, description and canonical URL | ✅ DONE | `usePageMeta` hook; previously every page reused the homepage canonical *(updated Dec 2026)* |
+| 1.10 | Absolute og:image / twitter:image URLs | ✅ DONE | Blog posts share their own cover image *(updated Dec 2026)* |
 
 ---
 
-## Phase 2: SEO & Accessibility (Week 2-4) — 4 of 5 DONE
+## Phase 2: SEO & Accessibility (Week 2-4) — 6 of 8 DONE
 
 Structural improvements for search visibility and inclusivity.
 
@@ -32,9 +37,9 @@ Structural improvements for search visibility and inclusivity.
 | 2.3 | Audit and fix WCAG contrast ratios | ✅ DONE | Primary darkened from 48% to 43% lightness |
 | 2.4 | Add star ratings to Testimonials component | ✅ DONE | 5 filled stars per testimonial |
 | 2.5 | Add `AggregateRating` / `Review` schema for testimonials | ⬜ TODO | Needs real reviews with structured data |
-| 2.6 | Create dedicated pages (Blog, Resources, Quiz) | ✅ DONE | Already separate routes |
+| 2.6 | Create dedicated pages | ✅ DONE | About, Services, Packages, Testimonials, FAQ, Contact, Blog, Resources, Quiz all have their own routes *(updated Dec 2026)* |
 | 2.7 | Navigation with proper routing | ✅ DONE | Section scrolling + page routes |
-| 2.8 | Implement prefers-reduced-motion | ✅ DONE | CSS media query in place |
+| 2.8 | Implement prefers-reduced-motion | ⬜ TODO | The only rule found was leftover Vite starter CSS in `src/App.css`; ~37 components animate and ignore the setting. Needs a site-wide fix plus an optional on-page toggle *(updated Dec 2026)* |
 
 ---
 
@@ -45,16 +50,16 @@ Content strategy and lead generation improvements.
 | # | Task | Status | Notes |
 |---|------|--------|-------|
 | 3.1 | Establish consistent blog publishing schedule (2-4 posts/month) | ⬜ TODO | Ongoing, needs content creation |
-| 3.2 | Integrate newsletter with Mailchimp | ✅ DONE | JSONP approach, env var configurable |
-| 3.3 | Deploy downloadable lead magnets with email gate | ⬜ TODO | Needs Mailchimp fully configured first |
+| 3.2 | Newsletter signup | ✅ DONE | Now uses EmailJS (`VITE_EMAILJS_NEWSLETTER_TEMPLATE_ID`), not Mailchimp *(updated Dec 2026)* |
+| 3.3 | Deploy downloadable lead magnets with email gate | ⬜ TODO | Free downloads on /resources are still open links. Paid downloads (Stripe) exist *(updated Dec 2026)* |
 | 3.4 | Increase EN/ES toggle visibility | ✅ DONE | Globe icon, pill button, glow-pulse animation |
-| 3.5 | Add pricing info to coaching packages | ✅ DONE | "Contact for pricing" on all packages |
+| 3.5 | Add pricing info to coaching packages | ✅ DONE | Real prices shown ($75–$900) *(updated Dec 2026)* |
 | 3.6 | Blog and Resources pages | ✅ DONE | Both exist with content |
 | 3.7 | Pricing packages displayed | ✅ DONE | 5 packages with details |
 
 ---
 
-## Phase 4: Growth & Engagement (Week 8-16) — 0 of 7 DONE
+## Phase 4: Growth & Engagement (Week 8-16) — 2 of 7 DONE
 
 Long-term engagement, analytics, and multimedia.
 
@@ -63,10 +68,10 @@ Long-term engagement, analytics, and multimedia.
 | 4.1 | Build email drip sequences for quiz completions and resource downloads | ⬜ TODO | Needs Mailchimp automation setup |
 | 4.2 | Collect and add more client testimonials (with permission) | ⬜ TODO | Ongoing, needs client content |
 | 4.3 | Produce professional video content (intro/success stories) | ⬜ TODO | Needs video production |
-| 4.4 | Set up GA4 custom events and conversion tracking | ⬜ TODO | Ready to implement in code — quiz completions, bookings, downloads, newsletter signups |
+| 4.4 | Set up GA4 custom events and conversion tracking | ⬜ TODO | `trackEvent` exists; only booking clicks and billing-portal requests are tracked. Still missing: quiz completions, downloads, newsletter, contact form *(updated Dec 2026)* |
 | 4.5 | Implement A/B testing on CTAs and hero section | ⬜ TODO | Needs analytics baseline first |
-| 4.6 | Consider separate Services and Testimonials pages for deeper SEO | ⬜ TODO | Low priority — current structure works |
-| 4.7 | Redesign logo image to match brand guidelines | ⬜ TODO | Current logo uses lowercase "change180" with teal/purple colors; needs uppercase "Change180" with peach/sage palette |
+| 4.6 | Consider separate Services and Testimonials pages for deeper SEO | ✅ DONE | See 2.6 *(updated Dec 2026)* |
+| 4.7 | Redesign logo image to match brand guidelines | ✅ DONE | Violet brand system and new logo in `public/images/` (see `docs/brand/`) *(updated Dec 2026)* |
 
 ---
 
@@ -87,25 +92,24 @@ Long-term engagement, analytics, and multimedia.
 
 | Phase | Status | Done | Remaining |
 |-------|--------|------|-----------|
-| **Phase 1** - Critical Fixes | ✅ COMPLETE | 7/7 | 0 |
-| **Phase 2** - SEO & Accessibility | 🟡 4 of 5 | 7/8 | 1 (review schema) |
-| **Phase 3** - Content & Conversion | 🟡 3 of 5 | 5/7 | 2 (blog schedule, lead magnets) |
-| **Phase 4** - Growth & Engagement | ⬜ NOT STARTED | 0/7 | 7 |
+| **Phase 1** - Critical Fixes | ✅ COMPLETE | 10/10 | 0 |
+| **Phase 2** - SEO & Accessibility | 🟡 | 6/8 | 2 (review schema, reduced motion) |
+| **Phase 3** - Content & Conversion | 🟡 | 5/7 | 2 (blog schedule, lead magnets) |
+| **Phase 4** - Growth & Engagement | 🟡 | 2/7 | 5 |
 | **Additional Work** | ✅ COMPLETE | 6/6 | 0 |
-| **Total** | | **25 of 35** (~71%) | **10 remaining** |
+| **Total** | | **29 of 38** (~76%) | **9 remaining** |
 
-### Next Code Task Ready to Implement
+### Next Code Tasks Ready to Implement
 
-- **4.4**: GA4 custom events — quiz completions, Calendly bookings, resource downloads, newsletter signups
+- **2.8**: Site-wide reduced-motion support (respect the OS setting, plus an optional toggle)
+- **4.4**: GA4 custom events — quiz completions, resource downloads, newsletter and contact signups
+- **3.3**: Email gate on free downloads (EmailJS or a small `api/` endpoint)
 
 ### Remaining Items That Need Content/External Tools
 
 - **2.5**: AggregateRating schema (needs real structured reviews)
-- **3.1**: Blog publishing schedule (needs content creation)
-- **3.3**: Lead magnets with email gate (needs Mailchimp configured)
-- **4.1**: Email drip sequences (needs Mailchimp automation)
+- **3.1**: Blog publishing schedule (needs content creation; 3 posts so far)
+- **4.1**: Email drip sequences (needs an email marketing tool)
 - **4.2**: More testimonials (needs client content)
 - **4.3**: Video content (needs production)
-- **4.5**: A/B testing (needs analytics baseline)
-- **4.6**: Separate pages (low priority)
-- **4.7**: Logo redesign (needs design tool)
+- **4.5**: A/B testing (needs analytics baseline from 4.4)
