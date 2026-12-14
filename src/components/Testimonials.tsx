@@ -1,13 +1,7 @@
 import { motion } from "framer-motion";
 import { Quote, Star } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-
-/**
- * The quotes in src/i18n/en.json and es.json (testimonials.quotes) are
- * placeholders, not real clients. Keep this false until they are replaced
- * with real testimonials that clients agreed to share, then set it to true.
- */
-const SHOW_TESTIMONIAL_QUOTES = false;
+import { SHOW_TESTIMONIALS } from "@/lib/testimonials";
 
 interface TestimonialsProps {
   /** Use "h1" when this section is the whole page (/testimonials). */
@@ -57,7 +51,7 @@ const Testimonials = ({ headingLevel = "h2" }: TestimonialsProps) => {
           >
             {t("testimonials.headline")}
           </Heading>
-          {SHOW_TESTIMONIAL_QUOTES && (
+          {SHOW_TESTIMONIALS && (
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
               {t("testimonials.description")}
             </p>
@@ -65,7 +59,7 @@ const Testimonials = ({ headingLevel = "h2" }: TestimonialsProps) => {
         </motion.div>
 
         {/* Testimonials Grid (hidden until real quotes replace the placeholders) */}
-        {SHOW_TESTIMONIAL_QUOTES && (
+        {SHOW_TESTIMONIALS && (
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {testimonials.map((testimonial, index) => (
               <motion.figure
@@ -133,7 +127,7 @@ const Testimonials = ({ headingLevel = "h2" }: TestimonialsProps) => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
           className={
-            SHOW_TESTIMONIAL_QUOTES ? "mt-20 text-center" : "text-center"
+            SHOW_TESTIMONIALS ? "mt-20 text-center" : "text-center"
           }
         >
           <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-8">
