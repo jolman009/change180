@@ -1,6 +1,8 @@
 // Per-page SEO data. index.html holds the homepage defaults; each route
 // overrides title, description and canonical URL at runtime via usePageMeta.
 
+import { SHOW_TESTIMONIALS } from "./testimonials";
+
 export const SITE_URL = "https://change180.org";
 export const DEFAULT_SHARE_IMAGE = `${SITE_URL}/images/change180-logo.png`;
 
@@ -59,6 +61,8 @@ export const PAGE_META = {
       en: "Read what clients say about coaching with Myra Z. Guzman, M.Ed. and Change180.",
       es: "Lee lo que dicen los clientes sobre el coaching con Myra Z. Guzman, M.Ed. y Change180.",
     },
+    // Hidden from search until real testimonials replace the placeholders.
+    noindex: !SHOW_TESTIMONIALS,
   },
   faq: {
     path: "/faq",

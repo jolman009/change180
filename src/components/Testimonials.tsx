@@ -1,9 +1,16 @@
 import { motion } from "framer-motion";
 import { Quote, Star } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SHOW_TESTIMONIALS } from "@/lib/testimonials";
 
-const Testimonials = () => {
+interface TestimonialsProps {
+  /** Use "h1" when this section is the whole page (/testimonials). */
+  headingLevel?: "h1" | "h2";
+}
+
+const Testimonials = ({ headingLevel = "h2" }: TestimonialsProps) => {
   const { t, tArray } = useLanguage();
+  const Heading = headingLevel;
 
   const testimonials = [
     {
@@ -21,7 +28,11 @@ const Testimonials = () => {
   const expectations = tArray("testimonials.whatToExpect.items");
 
   return (
-    <section id="testimonials" className="py-24 bg-background">
+    <section
+      id="testimonials"
+      aria-labelledby="testimonials-heading"
+      className="py-24 bg-background"
+    >
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <motion.div
@@ -34,55 +45,80 @@ const Testimonials = () => {
           <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
             {t("testimonials.sectionLabel")}
           </span>
-          <h2 className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
+          <Heading
+            id="testimonials-heading"
+            className="font-serif text-4xl md:text-5xl text-teal-600 mb-6"
+          >
             {t("testimonials.headline")}
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            {t("testimonials.description")}
-          </p>
+          </Heading>
+          {SHOW_TESTIMONIALS && (
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              {t("testimonials.description")}
+            </p>
+          )}
         </motion.div>
 
-        {/* Testimonials Grid */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {testimonials.map((testimonial, index) => (
-            <motion.div
-              key={testimonial.author}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="relative bg-peach-100 p-8 md:p-10 rounded-3xl"
-            >
-              <Quote
-                size={48}
-                className="text-peach-200 absolute top-6 left-6"
-                strokeWidth={1}
-              />
+        {/* Testimonials Grid (hidden until real quotes replace the placeholders) */}
+        {SHOW_TESTIMONIALS && (
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {testimonials.map((testimonial, index) => (
+              <motion.figure
+                key={testimonial.author}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="relative bg-peach-100 p-8 md:p-10 rounded-3xl"
+              >
+                <Quote
+                  size={48}
+                  className="text-peach-200 absolute top-6 left-6"
+                  strokeWidth={1}
+                  aria-hidden="true"
+                />
 
-              <blockquote className="relative z-10">
-                <div className="flex gap-1 mb-3">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={18} className="fill-primary text-primary" />
-                  ))}
-                </div>
-                <p className="font-serif text-xl md:text-2xl text-foreground leading-relaxed mb-6 italic">
-                  "{testimonial.quote}"
-                </p>
-                <footer className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-peach-200 rounded-full flex items-center justify-center">
-                    <span className="font-serif text-lg text-primary">
-                      {testimonial.author.charAt(0)}
+                <div className="relative z-10">
+                  <div className="flex gap-1 mb-3">
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        size={18}
+                        className="fill-primary text-primary"
+                        aria-hidden="true"
+                      />
+                    ))}
+                    <span className="sr-only">
+                      {t("testimonials.ratingLabel")}
                     </span>
                   </div>
-                  <div>
-                    <p className="font-semibold text-foreground">{testimonial.author}</p>
-                    <p className="text-sm text-muted-foreground">{testimonial.role}</p>
-                  </div>
-                </footer>
-              </blockquote>
-            </motion.div>
-          ))}
-        </div>
+                  <blockquote>
+                    <p className="font-serif text-xl md:text-2xl text-foreground leading-relaxed mb-6 italic">
+                      “{testimonial.quote}”
+                    </p>
+                  </blockquote>
+                  <figcaption className="flex items-center gap-4">
+                    <div
+                      className="w-12 h-12 bg-peach-200 rounded-full flex items-center justify-center"
+                      aria-hidden="true"
+                    >
+                      <span className="font-serif text-lg text-primary">
+                        {testimonial.author.charAt(0)}
+                      </span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground">
+                        {testimonial.author}
+                      </p>
+                      <p className="text-sm text-foreground/80">
+                        {testimonial.role}
+                      </p>
+                    </div>
+                  </figcaption>
+                </div>
+              </motion.figure>
+            ))}
+          </div>
+        )}
 
         {/* What to Expect */}
         <motion.div
@@ -90,7 +126,9 @@ const Testimonials = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-20 text-center"
+          className={
+            SHOW_TESTIMONIALS ? "mt-20 text-center" : "text-center"
+          }
         >
           <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-8">
             {t("testimonials.whatToExpect.title")}

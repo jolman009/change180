@@ -1,6 +1,7 @@
 import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SHOW_TESTIMONIALS } from "@/lib/testimonials";
 import { useMotionPreference } from "@/contexts/MotionContext";
 
 const Footer = () => {
@@ -12,7 +13,9 @@ const Footer = () => {
     { label: t("nav.about"), to: "/about" },
     { label: t("nav.services"), to: "/services" },
     { label: t("nav.packages"), to: "/packages" },
-    { label: t("nav.testimonials"), to: "/testimonials" },
+    ...(SHOW_TESTIMONIALS
+      ? [{ label: t("nav.testimonials"), to: "/testimonials" }]
+      : []),
     { label: t("nav.contact"), to: "/contact" },
   ];
 

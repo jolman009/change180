@@ -6,7 +6,7 @@ const TestimonialsPage = () => {
   useStaticPageMeta("testimonials");
   return (
     <Layout>
-      <Testimonials />
+      <Testimonials headingLevel="h1" />
     </Layout>
   );
 };

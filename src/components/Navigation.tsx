@@ -4,6 +4,7 @@ import { Menu, X, Globe } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Logo from "./Logo";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SHOW_TESTIMONIALS } from "@/lib/testimonials";
 import { useMotionPreference } from "@/contexts/MotionContext";
 import BookingCTA from "./BookingCTA";
 
@@ -16,7 +17,9 @@ const Navigation = () => {
     { to: "/about", label: t("nav.about") },
     { to: "/services", label: t("nav.services") },
     { to: "/packages", label: t("nav.packages") },
-    { to: "/testimonials", label: t("nav.testimonials") },
+    ...(SHOW_TESTIMONIALS
+      ? [{ to: "/testimonials", label: t("nav.testimonials") }]
+      : []),
     { to: "/faq", label: t("nav.faq") },
     { to: "/contact", label: t("nav.contact") },
   ];
