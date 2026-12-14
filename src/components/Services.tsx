@@ -2,7 +2,13 @@ import { motion } from "framer-motion";
 import { BookOpen, GraduationCap, Languages, Leaf, Users2, UsersRound } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const Services = () => {
+interface ServicesProps {
+  /** Use "h1" when this section is the whole page (/services). */
+  headingLevel?: "h1" | "h2";
+}
+
+const Services = ({ headingLevel = "h2" }: ServicesProps) => {
+  const Heading = headingLevel;
   const { t, tArray } = useLanguage();
 
   const services = [
@@ -76,9 +82,9 @@ const Services = () => {
           <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
             {t("services.sectionLabel")}
           </span>
-          <h2 className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
+          <Heading className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
             {t("services.headline")}
-          </h2>
+          </Heading>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             {t("services.description")}
           </p>

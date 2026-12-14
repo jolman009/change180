@@ -2,7 +2,13 @@ import { motion } from "framer-motion";
 import { GraduationCap, Award, Heart, Globe } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const About = () => {
+interface AboutProps {
+  /** Use "h1" when this section is the whole page (/about). */
+  headingLevel?: "h1" | "h2";
+}
+
+const About = ({ headingLevel = "h2" }: AboutProps) => {
+  const Heading = headingLevel;
   const { t } = useLanguage();
 
   const credentials = [
@@ -57,9 +63,9 @@ const About = () => {
             <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
               {t("about.sectionLabel")}
             </span>
-            <h2 className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
+            <Heading className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
               {t("about.headline")}
-            </h2>
+            </Heading>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
                 {t("about.paragraph1")}

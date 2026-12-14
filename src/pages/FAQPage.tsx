@@ -6,7 +6,7 @@ const FAQPage = () => {
   useStaticPageMeta("faq");
   return (
     <Layout>
-      <FAQ />
+      <FAQ headingLevel="h1" />
     </Layout>
   );
 };

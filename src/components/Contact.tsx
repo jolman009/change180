@@ -10,7 +10,13 @@ import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/constants
 import BillingPortalAccess from "./BillingPortalAccess";
 import { trackEvent } from "@/lib/analytics";
 
-const Contact = () => {
+interface ContactProps {
+  /** Use "h1" when this section is the whole page (/contact). */
+  headingLevel?: "h1" | "h2";
+}
+
+const Contact = ({ headingLevel = "h2" }: ContactProps) => {
+  const Heading = headingLevel;
   const { t, tArray } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
@@ -81,9 +87,9 @@ const Contact = () => {
             <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
               {t("contact.sectionLabel")}
             </span>
-            <h2 className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
+            <Heading className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
               {t("contact.headline")}
-            </h2>
+            </Heading>
             <p className="text-muted-foreground text-lg mb-10 leading-relaxed">
               {t("contact.description")}
             </p>

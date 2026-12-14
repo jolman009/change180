@@ -6,7 +6,7 @@ const AboutPage = () => {
   useStaticPageMeta("about");
   return (
     <Layout>
-      <About />
+      <About headingLevel="h1" />
     </Layout>
   );
 };

@@ -6,7 +6,7 @@ const PackagesPage = () => {
   useStaticPageMeta("packages");
   return (
     <Layout>
-      <Packages />
+      <Packages headingLevel="h1" />
     </Layout>
   );
 };

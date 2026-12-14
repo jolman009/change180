@@ -6,7 +6,7 @@ const ContactPage = () => {
   useStaticPageMeta("contact");
   return (
     <Layout>
-      <Contact />
+      <Contact headingLevel="h1" />
     </Layout>
   );
 };
