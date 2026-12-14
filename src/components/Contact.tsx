@@ -11,11 +11,12 @@ import BillingPortalAccess from "./BillingPortalAccess";
 import { trackEvent } from "@/lib/analytics";
 
 interface ContactProps {
-  /** False on the standalone page, where a PageBanner shows the label and heading instead. */
-  showHeader?: boolean;
+  /** Use "h1" when this section is the whole page (/contact). */
+  headingLevel?: "h1" | "h2";
 }
 
-const Contact = ({ showHeader = true }: ContactProps) => {
+const Contact = ({ headingLevel = "h2" }: ContactProps) => {
+  const Heading = headingLevel;
   const { t, tArray } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
@@ -64,7 +65,7 @@ const Contact = ({ showHeader = true }: ContactProps) => {
   };
 
   return (
-    <section id="contact" className={`${showHeader ? "py-24" : "pt-12 pb-24"} bg-peach-100`}>
+    <section id="contact" className="py-24 bg-peach-100">
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 max-w-6xl mx-auto">
           {/* Left Column - Info */}
@@ -83,16 +84,12 @@ const Contact = ({ showHeader = true }: ContactProps) => {
               />
             </div>
 
-            {showHeader && (
-              <>
-                <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
-                  {t("contact.sectionLabel")}
-                </span>
-                <h2 className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
-                  {t("contact.headline")}
-                </h2>
-              </>
-            )}
+            <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
+              {t("contact.sectionLabel")}
+            </span>
+            <Heading className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
+              {t("contact.headline")}
+            </Heading>
             <p className="text-muted-foreground text-lg mb-10 leading-relaxed">
               {t("contact.description")}
             </p>

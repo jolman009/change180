@@ -3,11 +3,12 @@ import { BookOpen, GraduationCap, Languages, Leaf, Users2, UsersRound } from "lu
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface ServicesProps {
-  /** False on the standalone page, where a PageBanner shows the label and heading instead. */
-  showHeader?: boolean;
+  /** Use "h1" when this section is the whole page (/services). */
+  headingLevel?: "h1" | "h2";
 }
 
-const Services = ({ showHeader = true }: ServicesProps) => {
+const Services = ({ headingLevel = "h2" }: ServicesProps) => {
+  const Heading = headingLevel;
   const { t, tArray } = useLanguage();
 
   const services = [
@@ -68,28 +69,26 @@ const Services = ({ showHeader = true }: ServicesProps) => {
   };
 
   return (
-    <section id="services" className={`${showHeader ? "py-24" : "pt-12 pb-24"} bg-cream-100`}>
+    <section id="services" className="py-24 bg-cream-100">
       <div className="container mx-auto px-6">
         {/* Section Header */}
-        {showHeader && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
-              {t("services.sectionLabel")}
-            </span>
-            <h2 className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
-              {t("services.headline")}
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              {t("services.description")}
-            </p>
-          </motion.div>
-        )}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
+            {t("services.sectionLabel")}
+          </span>
+          <Heading className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
+            {t("services.headline")}
+          </Heading>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            {t("services.description")}
+          </p>
+        </motion.div>
 
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">

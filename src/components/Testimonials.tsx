@@ -4,12 +4,13 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { SHOW_TESTIMONIALS } from "@/lib/testimonials";
 
 interface TestimonialsProps {
-  /** False on the standalone page, where a PageBanner shows the label and heading instead. */
-  showHeader?: boolean;
+  /** Use "h1" when this section is the whole page (/testimonials). */
+  headingLevel?: "h1" | "h2";
 }
 
-const Testimonials = ({ showHeader = true }: TestimonialsProps) => {
+const Testimonials = ({ headingLevel = "h2" }: TestimonialsProps) => {
   const { t, tArray } = useLanguage();
+  const Heading = headingLevel;
 
   const testimonials = [
     {
@@ -29,35 +30,33 @@ const Testimonials = ({ showHeader = true }: TestimonialsProps) => {
   return (
     <section
       id="testimonials"
-      aria-labelledby={showHeader ? "testimonials-heading" : undefined}
-      className={`${showHeader ? "py-24" : "pt-12 pb-24"} bg-background`}
+      aria-labelledby="testimonials-heading"
+      className="py-24 bg-background"
     >
       <div className="container mx-auto px-6">
         {/* Section Header */}
-        {showHeader && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
+            {t("testimonials.sectionLabel")}
+          </span>
+          <Heading
+            id="testimonials-heading"
+            className="font-serif text-4xl md:text-5xl text-teal-600 mb-6"
           >
-            <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
-              {t("testimonials.sectionLabel")}
-            </span>
-            <h2
-              id="testimonials-heading"
-              className="font-serif text-4xl md:text-5xl text-teal-600 mb-6"
-            >
-              {t("testimonials.headline")}
-            </h2>
-            {SHOW_TESTIMONIALS && (
-              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                {t("testimonials.description")}
-              </p>
-            )}
-          </motion.div>
-        )}
+            {t("testimonials.headline")}
+          </Heading>
+          {SHOW_TESTIMONIALS && (
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              {t("testimonials.description")}
+            </p>
+          )}
+        </motion.div>
 
         {/* Testimonials Grid (hidden until real quotes replace the placeholders) */}
         {SHOW_TESTIMONIALS && (
