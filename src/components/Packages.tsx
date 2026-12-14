@@ -4,7 +4,13 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import BookingCTA from "./BookingCTA";
 import type { BillingPackageId } from "@/lib/billing";
 
-const Packages = () => {
+interface PackagesProps {
+  /** Use "h1" when this section is the whole page (/packages). */
+  headingLevel?: "h1" | "h2";
+}
+
+const Packages = ({ headingLevel = "h2" }: PackagesProps) => {
+  const Heading = headingLevel;
   const { t, tArray } = useLanguage();
 
   const packages = [
@@ -69,9 +75,9 @@ const Packages = () => {
           <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
             {t("packages.sectionLabel")}
           </span>
-          <h2 className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
+          <Heading className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
             {t("packages.headline")}
-          </h2>
+          </Heading>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             {t("packages.description")}
           </p>

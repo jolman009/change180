@@ -6,7 +6,7 @@ const ServicesPage = () => {
   useStaticPageMeta("services");
   return (
     <Layout>
-      <Services />
+      <Services headingLevel="h1" />
     </Layout>
   );
 };

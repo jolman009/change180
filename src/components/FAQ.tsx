@@ -8,7 +8,13 @@ import {
 } from "@/components/ui/accordion";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const FAQ = () => {
+interface FAQProps {
+  /** Use "h1" when this section is the whole page (/faq). */
+  headingLevel?: "h1" | "h2";
+}
+
+const FAQ = ({ headingLevel = "h2" }: FAQProps) => {
+  const Heading = headingLevel;
   const { t, tArray } = useLanguage();
 
   const categories = [
@@ -124,9 +130,9 @@ const FAQ = () => {
           <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
             {t("faq.sectionLabel")}
           </span>
-          <h2 className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
+          <Heading className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
             {t("faq.headline")}
-          </h2>
+          </Heading>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             {t("faq.description")}
           </p>
