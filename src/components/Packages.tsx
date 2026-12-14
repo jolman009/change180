@@ -5,12 +5,11 @@ import BookingCTA from "./BookingCTA";
 import type { BillingPackageId } from "@/lib/billing";
 
 interface PackagesProps {
-  /** Use "h1" when this section is the whole page (/packages). */
-  headingLevel?: "h1" | "h2";
+  /** False on the standalone page, where a PageBanner shows the label and heading instead. */
+  showHeader?: boolean;
 }
 
-const Packages = ({ headingLevel = "h2" }: PackagesProps) => {
-  const Heading = headingLevel;
+const Packages = ({ showHeader = true }: PackagesProps) => {
   const { t, tArray } = useLanguage();
 
   const packages = [
@@ -62,26 +61,28 @@ const Packages = ({ headingLevel = "h2" }: PackagesProps) => {
   ];
 
   return (
-    <section id="packages" className="py-24 bg-cream-100">
+    <section id="packages" className={`${showHeader ? "py-24" : "pt-12 pb-24"} bg-cream-100`}>
       <div className="container mx-auto px-6">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
-            {t("packages.sectionLabel")}
-          </span>
-          <Heading className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
-            {t("packages.headline")}
-          </Heading>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            {t("packages.description")}
-          </p>
-        </motion.div>
+        {showHeader && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
+          >
+            <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
+              {t("packages.sectionLabel")}
+            </span>
+            <h2 className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
+              {t("packages.headline")}
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              {t("packages.description")}
+            </p>
+          </motion.div>
+        )}
 
         {/* Packages Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">

@@ -3,12 +3,11 @@ import { GraduationCap, Award, Heart, Globe } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface AboutProps {
-  /** Use "h1" when this section is the whole page (/about). */
-  headingLevel?: "h1" | "h2";
+  /** False on the standalone page, where a PageBanner shows the label and heading instead. */
+  showHeader?: boolean;
 }
 
-const About = ({ headingLevel = "h2" }: AboutProps) => {
-  const Heading = headingLevel;
+const About = ({ showHeader = true }: AboutProps) => {
   const { t } = useLanguage();
 
   const credentials = [
@@ -50,7 +49,7 @@ const About = ({ headingLevel = "h2" }: AboutProps) => {
   };
 
   return (
-    <section id="about" className="py-24 bg-background">
+    <section id="about" className={`${showHeader ? "py-24" : "pt-12 pb-24"} bg-background`}>
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
           {/* Content */}
@@ -60,12 +59,16 @@ const About = ({ headingLevel = "h2" }: AboutProps) => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
-              {t("about.sectionLabel")}
-            </span>
-            <Heading className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
-              {t("about.headline")}
-            </Heading>
+            {showHeader && (
+              <>
+                <span className="text-primary font-medium text-sm tracking-widest uppercase mb-4 block">
+                  {t("about.sectionLabel")}
+                </span>
+                <h2 className="font-serif text-4xl md:text-5xl text-teal-600 mb-6">
+                  {t("about.headline")}
+                </h2>
+              </>
+            )}
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
                 {t("about.paragraph1")}
